@@ -69,7 +69,7 @@ Grey hides everyday marks better than white, which makes it a practical choice f
 
 A color chip on a screen is never the same as a full cabinet door in your own kitchen. These are the ways to be sure:
 
-- **Try the colors online.** The illustrated kitchen at the top of our [home page](/) switches between Hydra, White and Grey with one click.
+- **See them side by side.** Our [kitchen cabinets page](/kitchen-cabinets/#styles) shows Hydra, White and Grey next to each other, and our Norfolk showroom has full-size doors in every color.
 - **Borrow real doors.** Take up to 3 full-size door samples home for 7 days, free. We take a $25 refundable deposit per door and return it when the doors come back. Look at them in the morning, in the evening and under your own lights.
 - **See it in 3D.** Book a free 3D design appointment in our showroom, at your home, or by phone or video call. We show your kitchen in the color you choose and give you a written, itemized quote with no obligation.
 

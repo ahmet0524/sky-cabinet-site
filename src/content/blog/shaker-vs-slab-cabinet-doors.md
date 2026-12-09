@@ -62,7 +62,7 @@ Color matters as much as style. Our three best-selling colors are all in stock a
 - **White**, bright and timeless. It makes small kitchens feel bigger on either door style.
 - **Grey**, a modern neutral that pairs well with white quartz and brushed hardware.
 
-You can try all three on the illustrated kitchen at the top of our [home page](/).
+See all three side by side on our [kitchen cabinets page](/kitchen-cabinets/#styles), or borrow the real doors from our Norfolk showroom.
 
 ## See both doors in your own light
 

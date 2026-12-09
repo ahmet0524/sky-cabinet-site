@@ -73,7 +73,7 @@ For the full list of questions, the red flags to watch for and a side-by-side qu
 
 The best way to choose is to see real doors in your own kitchen. You can **borrow up to 3 full-size door samples for 7 days, free**. We take a $25 refundable deposit per door and return it when you bring the doors back. Pick them up at our Norfolk showroom, Monday to Saturday, 9 am to 6 pm.
 
-You can also try Hydra, White and Grey on the illustrated kitchen on our [home page](/).
+You can also compare Hydra, White and Grey side by side on our [kitchen cabinets page](/kitchen-cabinets/#styles).
 
 ## Get a free 3D design for your Virginia Beach kitchen
 
