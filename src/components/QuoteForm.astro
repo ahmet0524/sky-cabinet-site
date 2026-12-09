@@ -34,3 +34,5 @@ const { room = 'kitchen' } = Astro.props;
   <label class="consent" for="f-sms"><input type="checkbox" id="f-sms" name="sms_consent" value="yes"><span>Optional: I agree to receive text messages from KLF Trading LLC d/b/a SKY Cabinet about my inquiry, estimates, appointments and project updates at the phone number provided. Consent is not a condition of purchase. Message frequency varies. Message and data rates may apply. Reply STOP to opt out or HELP for help. See our <a href="/privacy">Privacy Policy</a> and <a href="/sms-terms">SMS Terms</a>.</span></label>
   <button class="btn primary" type="submit">Request my free design &amp; quote</button>
 </form>
+<!-- Marks a real submit so /thank-you counts the lead once (see thank-you.astro). Never call preventDefault() here. -->
+<script is:inline>(function(){var f=document.currentScript.previousElementSibling;f.addEventListener('submit',function(){try{sessionStorage.setItem('sky_lead',JSON.stringify({page:location.pathname,t:Date.now()}))}catch(e){}});})();</script>

@@ -2,7 +2,11 @@
 import Base from '../layouts/Base.astro';
 ---
 <Base title="Thank you | SKY Cabinet" description="Thanks for contacting SKY Cabinet." path="/thank-you" noindex>
-<script is:inline slot="head-scripts">skyTrack('generate_lead',{form_name:'quote'});</script>
+<!-- generate_lead fires once per form submit: QuoteForm.astro leaves a 'sky_lead' note in sessionStorage on submit,
+     this page uses it and removes it, so a reload, back button or direct visit does not count a second lead.
+     lead_page = the page the form was sent from. If sessionStorage is blocked, the lead is still counted (page unknown). -->
+<script is:inline slot="head-scripts">(function(){var d=null;try{d=JSON.parse(sessionStorage.getItem('sky_lead')||'null');sessionStorage.removeItem('sky_lead');}catch(e){d={page:'(unknown)'};}
+if(d&&(!d.t||Date.now()-d.t<3600000))skyTrack('generate_lead',{form_name:'quote',lead_page:d.page});})();</script>
 <section class="page-head"><div class="wrap">
   <span class="eyebrow">Request received</span>
   <h1>Thank you!</h1>
