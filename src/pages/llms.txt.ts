@@ -32,7 +32,7 @@ ${BIZ.shortName} is a trade name of ${BIZ.legalName}.
 
 ## Products and services
 
-- Kitchen cabinets: shaker, slab and raised-panel lines, from one wall to a full island kitchen.
+- Kitchen cabinets: shaker, slab and raised-panel lines, from one wall to a full island kitchen. All-plywood construction, solid wood doors, solid wood dovetail drawers, solid back panels, I-beam construction, soft-close hinges and drawers.
 - Bathroom vanities: single and double vanities, with tops, mirrors and linen towers to match.
 - Countertops: quartz, granite and butcher block, templated after the cabinets are set.
 - Closets and pantries: walk-in closets, pantry walls and built-in storage.
@@ -80,6 +80,10 @@ Quoted separately: plumbing and electrical hookups, permits, painting, flooring,
 ## Pages
 
 - [Home](${SITE_URL}/): door styles, colors, free samples, 3D design, services, service area, FAQ and the quote form.
+- [Kitchen Cabinets](${SITE_URL}/kitchen-cabinets/): door styles, best-selling colors, construction, cabinets only vs. installed, FAQ.
+- [Bathroom Vanities](${SITE_URL}/bathroom-vanities/): single and double vanities, tops, mirrors and linen towers, how to choose, FAQ.
+- [Countertops](${SITE_URL}/countertops/): quartz, granite and butcher block compared, templating after cabinets are set, FAQ.
+- [Closets & Pantries](${SITE_URL}/closets-pantries/): walk-in closets, pantry walls and built-in storage sized to the inch, FAQ.
 - [Blog](${SITE_URL}/blog/): cabinet styles, colors and remodeling advice.
 - [Privacy Policy](${SITE_URL}/privacy)
 - [SMS Terms](${SITE_URL}/sms-terms)

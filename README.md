@@ -18,8 +18,10 @@ npm run build    # production build into dist/
 | `<head>`, Google tag (GTM-KSP6328V), click events | `src/layouts/Base.astro` |
 | Top bar, header, footer | `src/components/Header.astro`, `Footer.astro` |
 | Pages | `src/pages/*.astro` (`privacy.astro` → `/privacy`) |
+| Product pages (`/kitchen-cabinets/`, `/bathroom-vanities/`, `/countertops/`, `/closets-pantries/`) | `src/pages/<slug>/index.astro` for the content, `src/layouts/ProductLayout.astro` for breadcrumb, FAQ + schema, related cards and form, `src/products.ts` for the list used by nav, footer and homepage cards. Photos in `public/img/products/`. A new product page also needs its slug in the trailing-slash rule in `astro.config.mjs`. |
+| Quote form | `src/components/QuoteForm.astro` (one copy for every page, so Netlify sees the same form) |
 | CSS, images, robots.txt | `public/` |
-| Sitemap (`/sitemap.xml`) | `src/pages/sitemap.xml.ts` — add new static pages to `STATIC_PAGES`; blog posts are added automatically |
+| Sitemap (`/sitemap-index.xml`, `/sitemap.xml` redirects to it) | `@astrojs/sitemap` in `astro.config.mjs` lists every page automatically |
 
 ## Add a blog post
 

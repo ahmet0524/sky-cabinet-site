@@ -1,6 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import { LOCAL_BUSINESS_SCHEMA } from '../consts';
+import { PRODUCTS, productPath } from '../products';
+import QuoteForm from '../components/QuoteForm.astro';
 ---
 <Base title="SKY Cabinet Kitchen & Bath | Cabinets in Norfolk, VA" path="/" home schema={[LOCAL_BUSINESS_SCHEMA]}>
 
@@ -28,6 +30,23 @@ import { LOCAL_BUSINESS_SCHEMA } from '../consts';
   <div class="stat"><b>3 doors</b><span>Free door samples to take home for 7 days</span></div>
   <div class="stat"><b>1 year</b><span>Installation warranty, plus the manufacturer's cabinet warranty</span></div>
   <div class="stat"><b>1 day</b><span>We reply to every request within one business day</span></div>
+</div></section>
+
+<!-- PRODUCTS: one card per product page (src/products.ts) -->
+<section class="band sand" id="products"><div class="wrap">
+  <div class="head reveal">
+    <span class="eyebrow">Shop by product</span>
+    <h2>Everything for your kitchen and bath</h2>
+    <p class="lead">One Norfolk showroom for cabinets, vanities, countertops and storage. Pick a product to see styles, options and answers.</p>
+  </div>
+  <div class="pcards">
+    {PRODUCTS.map((p) => (
+      <a class="pcard reveal" href={productPath(p.slug)}>
+        <img src={p.image} alt={p.imageAlt} width="1600" height="1067" loading="lazy" decoding="async">
+        <div><h3>{p.name}</h3><p>{p.blurb}</p><span class="go">Explore {p.name.toLowerCase()} →</span></div>
+      </a>
+    ))}
+  </div>
 </div></section>
 
 <!-- FOUR WAYS IN -->
@@ -157,11 +176,11 @@ import { LOCAL_BUSINESS_SCHEMA } from '../consts';
     <p class="lead">Pick cabinets, counters and hardware in one visit. Every service comes with a free written quote.</p>
   </div>
   <div class="svc2">
-    <article class="reveal"><span class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="2" width="16" height="6" rx="1"/><rect x="2" y="10" width="16" height="8" rx="1"/><path d="M10 10v8"/></svg></span><h3>Kitchen cabinets</h3><p>Shaker, slab and raised-panel lines, from one wall to a full island kitchen.</p></article>
-    <article class="reveal"><span class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="9" width="14" height="9" rx="1"/><path d="M6 9V6a4 4 0 0 1 8 0v3"/></svg></span><h3>Bathroom vanities</h3><p>Single and double vanities, with tops, mirrors and linen towers to match.</p></article>
+    <article class="reveal"><span class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="2" width="16" height="6" rx="1"/><rect x="2" y="10" width="16" height="8" rx="1"/><path d="M10 10v8"/></svg></span><h3><a href="/kitchen-cabinets/">Kitchen cabinets</a></h3><p>Shaker, slab and raised-panel lines, from one wall to a full island kitchen.</p></article>
+    <article class="reveal"><span class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="9" width="14" height="9" rx="1"/><path d="M6 9V6a4 4 0 0 1 8 0v3"/></svg></span><h3><a href="/bathroom-vanities/">Bathroom vanities</a></h3><p>Single and double vanities, with tops, mirrors and linen towers to match.</p></article>
     <article class="reveal"><span class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 17l5-5M12 3l5 5-7 7-5-5z"/></svg></span><h3>Installation</h3><p>By our licensed partner, with a 1-year installation warranty.</p></article>
-    <article class="reveal"><span class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="12" width="16" height="5" rx="1"/><path d="M4 12V9h12v3"/></svg></span><h3>Countertops</h3><p>Quartz, granite and butcher block, templated after your cabinets are set.</p></article>
-    <article class="reveal"><span class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="2" width="14" height="16" rx="1"/><path d="M10 2v16M7 9v2M13 9v2"/></svg></span><h3>Closets &amp; pantries</h3><p>Walk-in closets, pantry walls and built-in storage, sized to the inch.</p></article>
+    <article class="reveal"><span class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="12" width="16" height="5" rx="1"/><path d="M4 12V9h12v3"/></svg></span><h3><a href="/countertops/">Countertops</a></h3><p>Quartz, granite and butcher block, templated after your cabinets are set.</p></article>
+    <article class="reveal"><span class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="2" width="14" height="16" rx="1"/><path d="M10 2v16M7 9v2M13 9v2"/></svg></span><h3><a href="/closets-pantries/">Closets &amp; pantries</a></h3><p>Walk-in closets, pantry walls and built-in storage, sized to the inch.</p></article>
     <article class="reveal"><span class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9l7-6 7 6v8H3z"/><path d="M8 17v-5h4v5"/></svg></span><h3>Full remodels</h3><p>Tile, plumbing and electrical through our licensed partners.</p></article>
   </div>
   <div class="svc reveal" style="grid-template-columns:1fr 1fr;margin-top:28px">
@@ -218,32 +237,7 @@ import { LOCAL_BUSINESS_SCHEMA } from '../consts';
       <div><dt>Hours</dt><dd>Mon–Sat, 9 am – 6 pm</dd></div>
     </dl>
   </div>
-  <form class="quote" name="quote" method="POST" action="/thank-you" data-netlify="true" netlify-honeypot="bot-field">
-    <input type="hidden" name="form-name" value="quote">
-    <p class="hidden-field"><label>Leave this field empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
-    <fieldset class="chips">
-      <legend>What are you working on?</legend>
-      <label><input type="checkbox" name="kitchen" value="yes" checked> Kitchen</label>
-      <label><input type="checkbox" name="bathroom" value="yes"> Bathroom</label>
-      <label><input type="checkbox" name="closet" value="yes"> Closet</label>
-    </fieldset>
-    <div class="f2">
-      <label for="f-want">I'd like to<select id="f-want" name="request"><option value="Free estimate">Get a free estimate</option><option value="3D design appointment">Book a 3D design appointment</option><option value="Door samples">Reserve door samples</option></select></label>
-      <label for="f-where">Meet<select id="f-where" name="meeting"><option>At the showroom</option><option>At my home</option><option>Phone or video call</option></select></label>
-    </div>
-    <label for="f-when">Preferred day and time (optional)<input id="f-when" name="preferred_time" placeholder="e.g. Saturday morning"></label>
-    <div class="f2">
-      <label for="f-name">Name<input id="f-name" name="name" required autocomplete="name" placeholder="Jane Smith"></label>
-      <label for="f-phone">Phone<input id="f-phone" name="phone" type="tel" required autocomplete="tel" placeholder="(757) 555-0123"></label>
-    </div>
-    <div class="f2">
-      <label for="f-email">Email<input id="f-email" name="email" type="email" autocomplete="email" placeholder="jane@example.com"></label>
-      <label for="f-zip">ZIP code<input id="f-zip" name="zip" inputmode="numeric" maxlength="5" autocomplete="postal-code" placeholder="23451"></label>
-    </div>
-    <label for="f-msg">Project details<textarea id="f-msg" name="details" placeholder="About 12 feet of cabinets, white shaker, island if it fits."></textarea></label>
-    <label class="consent" for="f-sms"><input type="checkbox" id="f-sms" name="sms_consent" value="yes"><span>Optional: I agree to receive text messages from KLF Trading LLC d/b/a SKY Cabinet about my inquiry, estimates, appointments and project updates at the phone number provided. Consent is not a condition of purchase. Message frequency varies. Message and data rates may apply. Reply STOP to opt out or HELP for help. See our <a href="/privacy">Privacy Policy</a> and <a href="/sms-terms">SMS Terms</a>.</span></label>
-    <button class="btn primary" type="submit">Request my free design &amp; quote</button>
-  </form>
+  <QuoteForm />
 </div></section>
 
 <section class="cta-band"><div class="wrap">

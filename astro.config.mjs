@@ -28,8 +28,8 @@ export default defineConfig({
       // thank-you is noindex; never list it.
       filter: (page) => !page.includes('/thank-you'),
       serialize(item) {
-        // Blog index and posts are folders (/blog/, /blog/<slug>/); match their canonical URLs.
-        if (/\/blog(\/[^/.]+)?$/.test(item.url)) item.url += '/';
+        // Blog index, posts and product pages are folders (/blog/, /blog/<slug>/, /kitchen-cabinets/ ...); match their canonical URLs.
+        if (/\/blog(\/[^/.]+)?$/.test(item.url) || /\/(kitchen-cabinets|bathroom-vanities|countertops|closets-pantries)$/.test(item.url)) item.url += '/';
         const path = new URL(item.url).pathname;
         const slug = (path.match(/^\/blog\/([^/]+)\/$/) || [])[1];
         if (slug && postDates[slug]) item.lastmod = postDates[slug];

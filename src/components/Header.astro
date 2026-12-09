@@ -1,12 +1,16 @@
 ---
-// home = the one-page landing layout with in-page nav; otherwise the compact inner-page header.
+// home = the one-page landing layout with in-page nav.
+// product = full header with the product nav (product pages); `product` is the active slug.
+// Otherwise the compact inner-page header (blog, legal pages).
 import { BIZ } from '../consts';
+import { PRODUCTS, productPath } from '../products';
 import Brand from './Brand.astro';
 import InstagramIcon from './InstagramIcon.astro';
-interface Props { home?: boolean }
-const { home = false } = Astro.props;
+interface Props { home?: boolean; product?: string }
+const { home = false, product } = Astro.props;
+const full = home || product !== undefined;
 ---
-{home ? (
+{full ? (
   <Fragment>
     <a class="skip" href="#main">Skip to content</a>
     <div class="util"><div class="wrap">
@@ -15,14 +19,25 @@ const { home = false } = Astro.props;
     </div></div>
     <header class="site"><div class="wrap">
       <Brand />
-      <nav class="main" id="nav" aria-label="Main">
-        <a href="#styles">Door Styles</a>
-        <a href="#samples">Free Samples</a>
-        <a href="#paths">Cabinets &amp; Install</a>
-        <a href="#process">How It Works</a>
-        <a href="#visit">Visit Us</a>
-        <a href="#faq">FAQ</a>
-      </nav>
+      {home ? (
+        <nav class="main" id="nav" aria-label="Main">
+          <a href="#products">Products</a>
+          <a href="#styles">Door Styles</a>
+          <a href="#samples">Free Samples</a>
+          <a href="#paths">Cabinets &amp; Install</a>
+          <a href="#process">How It Works</a>
+          <a href="#visit">Visit Us</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+      ) : (
+        <nav class="main" id="nav" aria-label="Main">
+          {PRODUCTS.map((p) => (
+            <a href={productPath(p.slug)} aria-current={p.slug === product ? 'page' : undefined}>{p.nav}</a>
+          ))}
+          <a href="/#process">How It Works</a>
+          <a href="/#visit">Visit Us</a>
+        </nav>
+      )}
       <a class="btn primary" href="#contact">Free Design &amp; Quote</a>
       <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
     </div></header>
