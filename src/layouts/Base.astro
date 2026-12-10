@@ -60,10 +60,12 @@ fbq('track', 'PageView');
 <!-- End Meta Pixel Code -->
 <!-- skyTrack(name, params): one call sends the event to GA4 (gtag), Tag Manager (dataLayer) AND the Meta pixel (standard event where one fits). -->
 <!-- SKY_META_DATA: extra Meta parameters. Phone and email both send Meta "Contact"; content_name / contact_method tell them apart,
-     so a Meta Custom Conversion can count phone clicks only (Contact where content_name = "Phone call click"). -->
+     so a Meta Custom Conversion can count phone clicks only (Contact where content_name = "Phone call click").
+     Lead carries the page the quote form was sent from (content_name = lead_page, e.g. "/countertops/"). -->
 <script is:inline>var SKY_META={generate_lead:'Lead',phone_call_click:'Contact',email_click:'Contact',get_directions:'FindLocation'};
-var SKY_META_DATA={phone_call_click:{content_name:'Phone call click',contact_method:'phone'},email_click:{content_name:'Email click',contact_method:'email'}};
-function skyTrack(ev,p){p=p||{};gtag('event',ev,p);var o={event:ev};for(var k in p)o[k]=p[k];dataLayer.push(o);if(window.fbq){if(SKY_META[ev])fbq('track',SKY_META[ev],SKY_META_DATA[ev]||{});else fbq('trackCustom',ev);}}
+var SKY_META_DATA={phone_call_click:{content_name:'Phone call click',contact_method:'phone'},email_click:{content_name:'Email click',contact_method:'email'},
+generate_lead:function(p){return{content_name:p.lead_page||'(unknown)',content_category:'Quote form'}}};
+function skyTrack(ev,p){p=p||{};gtag('event',ev,p);var o={event:ev};for(var k in p)o[k]=p[k];dataLayer.push(o);if(window.fbq){if(SKY_META[ev]){var m=SKY_META_DATA[ev];fbq('track',SKY_META[ev],typeof m==='function'?m(p):(m||{}));}else fbq('trackCustom',ev);}}
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(!a)return;var h=a.getAttribute('href')||'',ev=null;if(h.indexOf('tel:')===0)ev='phone_call_click';else if(h.indexOf('mailto:')===0)ev='email_click';else if(h.indexOf('google.com/maps')>-1)ev='get_directions';else if(h.indexOf('instagram.com')>-1)ev='instagram_click';if(ev)skyTrack(ev,{link_url:h});});</script>
 <slot name="head-scripts" />
 <meta charset="utf-8">
