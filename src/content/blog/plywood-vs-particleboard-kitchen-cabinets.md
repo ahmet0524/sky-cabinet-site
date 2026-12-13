@@ -4,7 +4,7 @@ description: "Plywood vs. particleboard kitchen cabinets: how each is made, how 
 pubDate: 2026-12-14
 image: /img/blog/plywood-vs-particleboard-cabinets.jpg
 imageAlt: "Charcoal shaker base cabinets with brass pulls and open wood shelves"
-draft: true
+draft: false
 ---
 
 Two kitchen cabinets can look the same from the front and be built very differently behind the door. The biggest difference is the material of the cabinet box: **plywood** or **particleboard**. This guide explains what each one is, how they compare, where MDF fits in, and how to check a cabinet before you buy it.
