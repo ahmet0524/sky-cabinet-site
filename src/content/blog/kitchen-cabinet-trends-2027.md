@@ -4,7 +4,7 @@ description: "The kitchen cabinet trends for 2027: soft greens, warm wood, two-t
 pubDate: 2026-12-23
 image: /img/blog/kitchen-cabinet-trends-2027.jpg
 imageAlt: "White shaker kitchen with glass-front uppers and a wood island"
-draft: true
+draft: false
 ---
 
 Kitchen cabinet trends move slowly, because a kitchen is something you live with for 15 or 20 years. The trends heading into 2027 are less about bold statements and more about kitchens that feel warm, calm and easy to use. Here are the cabinet trends to know, how to use them, and which ones are most likely to still look right in ten years.
