@@ -4,7 +4,7 @@ description: "Cabinet refacing vs. replacing kitchen cabinets: what each include
 pubDate: 2026-12-26
 image: /img/blog/cabinet-refacing-vs-replacing.jpg
 imageAlt: "White shaker kitchen cabinets with a marble island, pendant lights and black bar stools"
-draft: true
+draft: false
 ---
 
 If your kitchen cabinets look tired, you have three main options: paint them, reface them, or replace them. Refacing and replacing are the two most common choices for a real update, and they are very different projects. This guide explains what each one includes, what drives the cost, and how to tell which one your kitchen needs.
